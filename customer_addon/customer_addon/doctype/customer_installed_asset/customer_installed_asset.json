@@ -8,6 +8,7 @@
  "field_order": [
   "location",
   "address",
+  "contact_number",
   "custom_item_group",
   "custom_item_code",
   "model",
@@ -100,14 +101,19 @@
    "fieldname": "address",
    "fieldtype": "Data",
    "label": "Address"
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-02-21 16:21:06.740919",
- "modified_by": "Administrator",
+ "modified": "2026-12-30 16:11:58.076275",
+ "modified_by": "nikhil@aitsind.com",
  "module": "customer addon",
  "name": "Customer Installed Asset",
  "owner": "Administrator",

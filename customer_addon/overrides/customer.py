@@ -92,8 +92,7 @@ def validate(doc, method):
 
 
 def validate_installed_assets(doc):
-    seen = set()
-
+    # seen = set()  # Restore with the duplicate check below.
     for idx, row in enumerate(doc.custom_customer_installed_assets, start=1):
 
         # ---------------------------
@@ -113,24 +112,23 @@ def validate_installed_assets(doc):
         # Address is included so assets at different
         # addresses within the same location are allowed.
         # ---------------------------
-        dup_key = (
-            row.location,
-            row.address or "",
-            row.custom_item_group,
-            row.custom_item_code,
-            row.model or "",
-            row.type or ""
-        )
-
-        if dup_key in seen:
-            frappe.throw(
-                _(
-                    "Row {0}: Duplicate asset found at the same location and address "
-                    "(same group, code, model and type)."
-                ).format(idx)
-            )
-
-        seen.add(dup_key)
+        # Temporarily disabled to allow duplicate assets during Customer imports.
+        # dup_key = (
+        #     row.location,
+        #     row.address or "",
+        #     row.custom_item_group,
+        #     row.custom_item_code,
+        #     row.model or "",
+        #     row.type or ""
+        # )
+        # if dup_key in seen:
+        #     frappe.throw(
+        #         _(
+        #             "Row {0}: Duplicate asset found at the same location and address "
+        #             "(same group, code, model and type)."
+        #         ).format(idx)
+        #     )
+        # seen.add(dup_key)
 
         # ---------------------------
         # Link integrity validation
